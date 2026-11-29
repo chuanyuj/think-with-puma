@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-Hant-TW" class="scroll-smooth">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Think with PUMA</title>
+<meta name="description" content="從公開長訪談與講座中，整理沈伯洋（PUMA）拆解問題的思考方式，做成一份可以貼進 AI 的 Prompt。個人整理，非本人或官方團隊立場。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="Think with PUMA">
+<meta property="og:title" content="Think with PUMA">
+<meta property="og:description" content="從公開長訪談與講座中，整理沈伯洋（PUMA）拆解問題的思考方式，做成一份可以貼進 AI 的 Prompt。個人整理，非本人或官方團隊立場。">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23115e59'/%3E%3Cpath d='M12 24V8h5a5 5 0 0 1 0 10h-5' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased leading-relaxed">
+<main class="mx-auto max-w-2xl px-5">
+
+<header class="pb-14 pt-16 sm:pt-24">
+  <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">Think with PUMA</h1>
+  <p class="mt-6 text-lg">這不是政治語錄機器人，而是從公開長訪談與講座中，整理出沈伯洋（PUMA）拆解問題的法學與系統思考方式。</p>
+  <p class="mt-4 text-lg">你可以把它貼進慣用的 AI，當成一位邏輯清楚的前輩，陪你把卡住的生活、職場或公共議題一層層理順。</p>
+  <button id="copy" type="button" class="mt-8 w-full rounded-lg bg-teal-800 px-6 py-4 text-lg font-semibold text-white hover:bg-teal-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-800 sm:w-auto">複製完整 Prompt</button>
+  <p id="status" role="status" aria-live="polite" class="mt-3 min-h-[1.75rem] font-medium text-teal-800"></p>
+  <p class="text-sm text-slate-600">目前版本 <span data-ver>v1.3</span>，語料截止 <span data-cut>2026-11-28</span></p>
+
+  <details id="full" class="mt-5 rounded-lg border border-slate-300 bg-white">
+    <summary class="cursor-pointer px-4 py-3 font-medium">展開查看完整內容</summary>
+    <pre id="text" tabindex="0" aria-label="Prompt 全文" class="max-h-96 overflow-y-auto whitespace-pre-wrap border-t border-slate-200 p-4 font-sans text-sm [overflow-wrap:anywhere]">讀取中…</pre>
+  </details>
+
+  <h2 class="mt-12 text-xl font-semibold">怎麼用</h2>
+  <ol class="mt-4 list-decimal space-y-2 pl-6">
+    <li>複製 Prompt。</li>
+    <li>開一個新的 AI 對話框，貼上送出。</li>
+    <li>直接問你正在煩惱的事。</li>
+  </ol>
+</header>
+
+<section class="border-t border-slate-300 py-14">
+  <h2 class="text-2xl font-bold">不知道怎麼開頭？</h2>
+  <p class="mt-3">先貼完 Prompt，再挑一題貼上去試試，內容可以改成你自己的狀況。</p>
+  <div class="mt-6 grid gap-4 sm:grid-cols-2">
+    <article class="flex flex-col rounded-lg border border-slate-300 bg-white p-5">
+      <h3 class="font-semibold">公司升遷卡關</h3>
+      <p class="q mt-2 grow">我在公司五年了，績效一直不差，但兩次升遷都沒輪到我，主管只叫我再等等。我該怎麼分辨這是我的問題、制度的問題，還是真的該走了？</p>
+    </article>
+    <article class="flex flex-col rounded-lg border border-slate-300 bg-white p-5">
+      <h3 class="font-semibold">26 歲，對未來迷茫</h3>
+      <p class="q mt-2 grow">我 26 歲，換過兩份工作，都談不上討厭，但也不知道自己要什麼。看同學好像都有方向，我很慌。我該從哪裡開始想？</p>
+    </article>
+    <article class="flex flex-col rounded-lg border border-slate-300 bg-white p-5">
+      <h3 class="font-semibold">讀很久，成績拉不起來</h3>
+      <p class="q mt-2 grow">我每天讀書超過八小時，準備了快一年，模擬考分數還是卡在同一個地方。我不確定是方法錯了、努力不夠，還是根本不適合。可以幫我拆開來看嗎？</p>
+    </article>
+    <article class="flex flex-col rounded-lg border border-slate-300 bg-white p-5">
+      <h3 class="font-semibold">職場人際與派系界線</h3>
+      <p class="q mt-2 grow">辦公室分成兩派，兩邊都會私下找我抱怨對方。我不想選邊，又怕兩邊都不把我當自己人。界線該怎麼畫？</p>
+    </article>
+  </div>
+</section>
+
+<section class="border-t border-slate-300 py-14">
+  <h2 class="text-2xl font-bold">這份 Prompt 是怎麼做的？</h2>
+  <ol class="mt-6 list-decimal space-y-5 pl-6">
+    <li><strong>整理公開影音逐字稿。</strong>保留完整時間碼。有些用影片字幕，沒有字幕的用語音辨識轉錄，所以可能有錯字。</li>
+    <li><strong>歸納反覆出現的思考框架與口語節奏。</strong>看他怎麼界定問題、怎麼舉反例、怎麼承認限制，不背金句。</li>
+    <li><strong>建立 YouTube 時間碼白名單。</strong>Prompt 只准 AI 使用裡面列出的連結，不得自己編出處。</li>
+    <li><strong>用盲測修正。</strong>題目針對法律邊界與防幻覺，其中一題是問一場查無紀錄的專訪，看 AI 會不會跟著編。</li>
+  </ol>
+</section>
+
+<section class="border-t border-slate-300 py-14">
+  <h2 class="text-2xl font-bold">資料來源</h2>
+  <p class="mt-3">目前收錄 34 支公開影片，2015 到 2026 年。這版 Prompt（<span data-ver>v1.3</span>）的出處連結引用了其中 <span data-cited>31</span> 支。</p>
+  <ul class="mt-5 divide-y divide-slate-200">
+<li class="py-3 sm:flex sm:gap-5" data-vid="GxvauHOgihE"><time class="block shrink-0 text-sm text-slate-600 tabular-nums sm:w-24 sm:pt-0.5" datetime="2026-11-28">2026-11-28</time><div class="min-w-0"><a class="break-words underline decoration-slate-300 underline-offset-4 hover:decoration-teal-700" href="https://www.youtube.com/watch?v=GxvauHOgihE" target="_blank" rel="noopener">沈伯洋敗選感言引蔡英文14年前金句「可以哭泣但別洩氣，可以悲傷但是別放棄」！向所有勇敢小水滴致敬「你們沒有輸」 沈伯洋喊話別檢討台北人：無論誰勝選都是民主的勝利｜三立財經iNEWS</a><p class="text-sm text-slate-600">三立財經iNEWS<span class="cited"></span></p></div></li>
+<li class="py-3 sm:flex sm:gap-5" data-vid="bzCKyZNgfNM"><time class="block shrink-0 text-sm text-slate-600 tabular-nums sm:w-24 sm:pt-0.5" datetime="2026-11-27">2026-11-27</time><div class="min-w-0"><a class="break-words underline decoration-slate-300 underline-offset-4 hover:decoration-teal-700" href="https://www.youtube.com/watch?v=bzCKyZNgfNM" target="_blank" rel="noopener">【#直播中LIVE】把台北還給市民！沈伯洋改線上「市民之夜」時間 : 11/27 (五) 18:00 地點:沈伯洋YouTube</a><p class="text-sm text-slate-600">新台派上線<span class="cited"></span></p></div></li>
+<li class="py-3 sm:flex sm:gap-5" data-vid="AxVFI_ylxKg"><time class="block shrink-0 text-sm text-slate-600 tabular-nums sm:w-24 sm:pt-0.5" datetime="2026-11-26">2026-11-26</time><div class="min-w-0"><a class="break-words underline decoration-slate-300 underline-offset-4 hover:decoration-teal-700" href="https://www.youtube.com/watch?v=AxVFI_ylxKg" target="_blank" rel="noopener">實。－關於民主的運動－【我跟幕僚說我還想開直播】</a><p class="text-sm text-slate-600">沈伯洋Puma<span class="cited"></span></p></div></li>
+<li class="py-3 sm:flex sm:gap-5" data-vid="T7usX7Lw_wQ"><time class="block shrink-0 text-sm text-slate-600 tabular-nums sm:w-24 sm:pt-0.5" datetime="2026-11-23">2026-11-23</time><div class="min-w-0"><a class="break-words underline decoration-slate-300 underline-offset-4 hover:decoration-teal-700" href="https://www.youtube.com/watch?v=T7usX7Lw_wQ" target="_blank" rel="noopener">留言區野生的沈伯洋【我跟幕僚說我還想開直播】</a><p class="text-sm text-slate-600">沈伯洋Puma<span class="cited"></span></p></div></li>
+<li class="py-3 sm:flex sm:gap-5" data-vid="TMHMMzTQ324"><time class="block shrink-0 text-sm text-slate-600 tabular-nums sm:w-24 sm:pt-0.5" datetime="2026-11-17">2026-11-17</time><div class="min-w-0"><a class="break-words underline decoration-slate-300 underline-offset-4 hover:decoration-teal-700" href="https://www.youtube.com/watch?v=TMHMMzTQ324" target="_blank" rel="noopener">EP6｜沈伯洋是莎粉？訪問完沈伯洋，我的決定是…？｜feat.沈伯洋</a><p class="text-sm text-slate-600">莎晨報 Alisasa Podcast<span class="cited"></span></p></div></li>
+  </ul>
+  <details class="group">
+    <summary class="mt-4 cursor-pointer rounded-lg border border-slate-300 bg-white px-4 py-3 font-medium">展開全部來源（共 34 支）</summary>
+    <ul class="mt-2 divide-y divide-slate-200">
+<li class="py-3 sm:flex sm:gap-5" data-vid="AH0ahwXhwPE"><time class="block shrink-0 text-sm text-slate-600 tabular-nums sm:w-24 sm:pt-0.5" datetime="2026-11-12">2026-11-12</time><div class="min-w-0"><a class="break-words underline decoration-slate-300 underline-offset-4 hover:decoration-teal-700" href="https://www.youtube.com/watch?v=AH0ahwXhwPE" target="_blank" rel="noopener">【關鍵對話】專訪沈伯洋！從學者立委到掀起全台大洋流 肥皂箱、政策島...堅持走政見路線 奇蹟扭轉提名落後局勢問鼎首都市長寶座｜非凡財經新聞｜20261112</a><p class="text-sm text-slate-600">USTV 非凡電視<span class="cited"></span></p></div></li>
+<li class="py-3 sm:flex sm:gap-5" data-vid="9DXrFXbveEA"><time class="block shrink-0 text-sm text-slate-600 tabular-nums sm:w-24 sm:pt-0.5" datetime="2026-11-09">2026-11-09</time><div class="min-w-0"><a class="break-words underline decoration-slate-300 underline-offset-4 hover:decoration-teal-700" href="https://www.youtube.com/watch?v=9DXrFXbveEA" target="_blank" rel="noopener">【#真相對話錄 完整版】自己人不看好？連握手都不會 沈伯洋如何拚出台北逆轉勝</a><p class="text-sm text-slate-600">真相對話錄<span class="cited"></span></p></div></li>
+<li class="py-3 sm:flex sm:gap-5" data-vid="nyVWWcKaiIk"><time class="block shrink-0 text-sm text-slate-600 tabular-nums sm:w-24 sm:pt-0.5" datetime="2026-11-05">2026-11-05</time><div class="min-w-0"><a class="break-words underline decoration-slate-300 underline-offset-4 hover:decoration-teal-700" href="https://www.youtube.com/watch?v=nyVWWcKaiIk" target="_blank" rel="noopener">如何讓世界認識台北？沈伯洋不擔心被中國拒絕？「我蓋新房換你舊房」解都更難題？</a><p class="text-sm text-slate-600">The World TODAY<span class="cited"></span></p></div></li>
+<li class="py-3 sm:flex sm:gap-5" data-vid="6AoycCr8UiY"><time class="block shrink-0 text-sm text-slate-600 tabular-nums sm:w-24 sm:pt-0.5" datetime="2026-11-02">2026-11-02</time><div class="min-w-0"><a class="break-words underline decoration-slate-300 underline-offset-4 hover:decoration-teal-700" href="https://www.youtube.com/watch?v=6AoycCr8UiY" target="_blank" rel="noopener">《今夜最新！從不被看好到「洋流」勢如破竹！沈伯洋能扳倒蔣萬安高牆？》【2026.11.02新聞面對面】</a><p class="text-sm text-slate-600">新聞面對面<span class="cited"></span></p></div></li>
+<li class="py-3 sm:flex sm:gap-5" data-vid="vPuFVXknL1w"><time class="block shrink-0 text-sm text-slate-600 tabular-nums sm:w-24 sm:pt-0.5" datetime="2026-10-30">2026-10-30</time><div class="min-w-0"><a class="break-words underline decoration-slate-300 underline-offset-4 hover:decoration-teal-700" href="https://www.youtube.com/watch?v=vPuFVXknL1w" target="_blank" rel="noopener">#沈春華《發生沈麼事》S2EP6 — 沈春華犀利開問#沈伯洋 認知作戰帶進北市府？！feat.沈伯洋</a><p class="text-sm text-slate-600">沈春華《發生沈麼事!?》<span class="cited"></span></p></div></li>
+<li class="py-3 sm:flex sm:gap-5" data-vid="jbBdnbEkV2I"><time class="block shrink-0 text-sm text-slate-600 tabular-nums sm:w-24 sm:pt-0.5" datetime="2026-10-25">2026-10-25</time><div class="min-w-0"><a class="break-words underline decoration-slate-300 underline-offset-4 hover:decoration-teal-700" href="https://www.youtube.com/watch?v=jbBdnbEkV2I" target="_blank" rel="noopener">【雅琴看世界】走遍台北街頭傾聽市民心聲！沈伯洋對未來有何期許？／洋流掃進成長地！家族成員沿路守候沈心境如何？／女兒是我的光！沈伯洋談起小麻糬笑容藏不住！</a><p class="text-sm text-slate-600">年代新聞CH50<span class="cited"></span></p></div></li>
+<li class="py-3 sm:flex sm:gap-5" data-vid="tG4puJVsKN8"><time class="block shrink-0 text-sm text-slate-600 tabular-nums sm:w-24 sm:pt-0.5" datetime="2026-10-19">2026-10-19</time><div class="min-w-0"><a class="break-words underline decoration-slate-300 underline-offset-4 hover:decoration-teal-700" href="https://www.youtube.com/watch?v=tG4puJVsKN8" target="_blank" rel="noopener">【從少年夢想，到自己想成為的大人】專訪 台北市長候選人 沈伯洋｜幸福好時光 2026.10.19</a><p class="text-sm text-slate-600">中廣流行網 i like radio<span class="cited"></span></p></div></li>
+<li class="py-3 sm:flex sm:gap-5" data-vid="Fp1m81qlICg"><time class="block shrink-0 text-sm text-slate-600 tabular-nums sm:w-24 sm:pt-0.5" datetime="2026-10-12">2026-10-12</time><div class="min-w-0"><a class="break-words underline decoration-slate-300 underline-offset-4 hover:decoration-teal-700" href="https://www.youtube.com/watch?v=Fp1m81qlICg" target="_blank" rel="noopener">2026-10-12【嗆新聞】黃暐瀚撞新聞專訪沈伯洋「四場辯論 交叉詰問」</a><p class="text-sm text-slate-600">hitfm<span class="cited"></span></p></div></li>
+<li class="py-3 sm:flex sm:gap-5" data-vid="G2P3S-4Dmkw"><time class="block shrink-0 text-sm text-slate-600 tabular-nums sm:w-24 sm:pt-0.5" datetime="2026-10-12">2026-10-12</time><div class="min-w-0"><a class="break-words underline decoration-slate-300 underline-offset-4 hover:decoration-teal-700" href="https://www.youtube.com/watch?v=G2P3S-4Dmkw" target="_blank" rel="noopener">EP148 那個被國民黨訓練出來的男人｜沈伯洋</a><p class="text-sm text-slate-600">Drinking Library<span class="cited"></span></p></div></li>
+<li class="py-3 sm:flex sm:gap-5" data-vid="awX7tVlEWxU"><time class="block shrink-0 text-sm text-slate-600 tabular-nums sm:w-24 sm:pt-0.5" datetime="2026-10-07">2026-10-07</time><div class="min-w-0"><a class="break-words underline decoration-slate-300 underline-offset-4 hover:decoration-teal-700" href="https://www.youtube.com/watch?v=awX7tVlEWxU" target="_blank" rel="noopener">【#獨家專訪】決戰六都 誰來當市長？ 台北市長參選人沈伯洋直球對決 #少康戰情室 20261007</a><p class="text-sm text-slate-600">TVBS Situation Room<span class="cited"></span></p></div></li>
+<li class="py-3 sm:flex sm:gap-5" data-vid="x19m35JRlSs"><time class="block shrink-0 text-sm text-slate-600 tabular-nums sm:w-24 sm:pt-0.5" datetime="2026-09-21">2026-09-21</time><div class="min-w-0"><a class="break-words underline decoration-slate-300 underline-offset-4 hover:decoration-teal-700" href="https://www.youtube.com/watch?v=x19m35JRlSs" target="_blank" rel="noopener">2026-09-21【POP撞新聞】黃暐瀚專訪沈伯洋「沈伯洋將推『無限都更』計畫！」</a><p class="text-sm text-slate-600">POP Radio聯播網 官方頻道<span class="cited"></span></p></div></li>
+<li class="py-3 sm:flex sm:gap-5" data-vid="ULWIruQR-Lc"><time class="block shrink-0 text-sm text-slate-600 tabular-nums sm:w-24 sm:pt-0.5" datetime="2026-09-10">2026-09-10</time><div class="min-w-0"><a class="break-words underline decoration-slate-300 underline-offset-4 hover:decoration-teal-700" href="https://www.youtube.com/watch?v=ULWIruQR-Lc" target="_blank" rel="noopener">【老市民發問】專訪 台北市長候選人 沈伯洋｜欸！我說到哪裡了？2026.09.10</a><p class="text-sm text-slate-600">中廣流行網 i like radio<span class="cited"></span></p></div></li>
+<li class="py-3 sm:flex sm:gap-5" data-vid="44Vhp7tAxNg"><time class="block shrink-0 text-sm text-slate-600 tabular-nums sm:w-24 sm:pt-0.5" datetime="2026-05-30">2026-05-30</time><div class="min-w-0"><a class="break-words underline decoration-slate-300 underline-offset-4 hover:decoration-teal-700" href="https://www.youtube.com/watch?v=44Vhp7tAxNg" target="_blank" rel="noopener">台灣有事 世界有事｜#沈伯洋 #矢板明夫 #汪浩｜@華視三國演議｜20260530｜本節目已同步邀請蔣萬安市長接受專訪 敬請期待</a><p class="text-sm text-slate-600">華視三國演議<span class="cited"></span></p></div></li>
+<li class="py-3 sm:flex sm:gap-5" data-vid="JMyfDsr2XE4"><time class="block shrink-0 text-sm text-slate-600 tabular-nums sm:w-24 sm:pt-0.5" datetime="2025-12-11">2025-12-11</time><div class="min-w-0"><a class="break-words underline decoration-slate-300 underline-offset-4 hover:decoration-teal-700" href="https://www.youtube.com/watch?v=JMyfDsr2XE4" target="_blank" rel="noopener">為打詐封鎖小紅書合理嗎？被造謠獵殺中配，為何中共處處針對沈伯洋？ft.沈伯洋 | 斐姨所思【阿姨想知道】 EP271</a><p class="text-sm text-slate-600">范琪斐的美國時間<span class="cited"></span></p></div></li>
+<li class="py-3 sm:flex sm:gap-5" data-vid="Ir6Xd92Zwpw"><time class="block shrink-0 text-sm text-slate-600 tabular-nums sm:w-24 sm:pt-0.5" datetime="2025-11-22">2025-11-22</time><div class="min-w-0"><a class="break-words underline decoration-slate-300 underline-offset-4 hover:decoration-teal-700" href="https://www.youtube.com/watch?v=Ir6Xd92Zwpw" target="_blank" rel="noopener">台灣決不屈服！｜#沈伯洋 #矢板明夫 #汪浩｜@華視三國演議｜20251122</a><p class="text-sm text-slate-600">華視三國演議<span class="cited"></span></p></div></li>
+<li class="py-3 sm:flex sm:gap-5" data-vid="RRjr8a2B4Mc"><time class="block shrink-0 text-sm text-slate-600 tabular-nums sm:w-24 sm:pt-0.5" datetime="2025-08-31">2025-08-31</time><div class="min-w-0"><a class="break-words underline decoration-slate-300 underline-offset-4 hover:decoration-teal-700" href="https://www.youtube.com/watch?v=RRjr8a2B4Mc" target="_blank" rel="noopener">【完整版】沈伯洋從法學補教名師到國會立委的理性與感性 律訓邂逅愛情 揭黃國昌傲慢與偏見 傅崐萁化的國民黨質變 夫妻遭網暴跟蹤恐嚇針孔偷拍 │鄭弘儀 主持│【話時代人物】20250831│三立新聞台</a><p class="text-sm text-slate-600">話時代人物<span class="cited"></span></p></div></li>
+<li class="py-3 sm:flex sm:gap-5" data-vid="sVLPCOKwFYc"><time class="block shrink-0 text-sm text-slate-600 tabular-nums sm:w-24 sm:pt-0.5" datetime="2024-12-15">2024-12-15</time><div class="min-w-0"><a class="break-words underline decoration-slate-300 underline-offset-4 hover:decoration-teal-700" href="https://www.youtube.com/watch?v=sVLPCOKwFYc" target="_blank" rel="noopener">20241215 專訪沈伯洋 - 新增的台獨頑固份子 | 推廣“全民防衛”的黑熊學院 | 三年訓練300萬名黑熊勇士 | 推動代理人法控管第五縱隊 | 有夢上水 第二百Ο七集 陳水扁主持</a><p class="text-sm text-slate-600">微微笑廣播網<span class="cited"></span></p></div></li>
+<li class="py-3 sm:flex sm:gap-5" data-vid="hDPD4fYKOvI"><time class="block shrink-0 text-sm text-slate-600 tabular-nums sm:w-24 sm:pt-0.5" datetime="2024-06-08">2024-06-08</time><div class="min-w-0"><a class="break-words underline decoration-slate-300 underline-offset-4 hover:decoration-teal-700" href="https://www.youtube.com/watch?v=hDPD4fYKOvI" target="_blank" rel="noopener">在野時喊擴權，執政後改喊濫權？民進黨到底想不想推國會改革？ ft.沈伯洋 | 斐姨所思【阿姨想知道】 EP169</a><p class="text-sm text-slate-600">范琪斐的美國時間<span class="cited"></span></p></div></li>
+<li class="py-3 sm:flex sm:gap-5" data-vid="eiBJmdjTOwU"><time class="block shrink-0 text-sm text-slate-600 tabular-nums sm:w-24 sm:pt-0.5" datetime="2023-12-19">2023-12-19</time><div class="min-w-0"><a class="break-words underline decoration-slate-300 underline-offset-4 hover:decoration-teal-700" href="https://www.youtube.com/watch?v=eiBJmdjTOwU" target="_blank" rel="noopener">【#賀瓏夜夜秀】沈伯洋 被攻擊炎上是榮幸</a><p class="text-sm text-slate-600">STR Network<span class="cited"></span></p></div></li>
+<li class="py-3 sm:flex sm:gap-5" data-vid="Wkjht8rKW4w"><time class="block shrink-0 text-sm text-slate-600 tabular-nums sm:w-24 sm:pt-0.5" datetime="2023-08-29">2023-08-29</time><div class="min-w-0"><a class="break-words underline decoration-slate-300 underline-offset-4 hover:decoration-teal-700" href="https://www.youtube.com/watch?v=Wkjht8rKW4w" target="_blank" rel="noopener">The KK Show - 212 沒有血緣的愛 - 沈伯洋</a><p class="text-sm text-slate-600">Bailingguo News<span class="cited"></span></p></div></li>
+<li class="py-3 sm:flex sm:gap-5" data-vid="Da2LDllZjHQ"><time class="block shrink-0 text-sm text-slate-600 tabular-nums sm:w-24 sm:pt-0.5" datetime="2023-04-11">2023-04-11</time><div class="min-w-0"><a class="break-words underline decoration-slate-300 underline-offset-4 hover:decoration-teal-700" href="https://www.youtube.com/watch?v=Da2LDllZjHQ" target="_blank" rel="noopener">The KK Show - 187 中共網軍的敵人 - 沈伯洋</a><p class="text-sm text-slate-600">Bailingguo News<span class="cited"></span></p></div></li>
+<li class="py-3 sm:flex sm:gap-5" data-vid="UzCY9No-AXE"><time class="block shrink-0 text-sm text-slate-600 tabular-nums sm:w-24 sm:pt-0.5" datetime="2023-03-17">2023-03-17</time><div class="min-w-0"><a class="break-words underline decoration-slate-300 underline-offset-4 hover:decoration-teal-700" href="https://www.youtube.com/watch?v=UzCY9No-AXE" target="_blank" rel="noopener">烏俄講座 20 分鐘精華：沈伯洋｜黑熊學院共同創辦人【 烏克蘭仍然挺立——烏俄戰爭一週年，台灣與世界共同的見證】</a><p class="text-sm text-slate-600">黑熊學院 Kuma Academy<span class="cited"></span></p></div></li>
+<li class="py-3 sm:flex sm:gap-5" data-vid="OFmUeE9T6c8"><time class="block shrink-0 text-sm text-slate-600 tabular-nums sm:w-24 sm:pt-0.5" datetime="2022-12-26">2022-12-26</time><div class="min-w-0"><a class="break-words underline decoration-slate-300 underline-offset-4 hover:decoration-teal-700" href="https://www.youtube.com/watch?v=OFmUeE9T6c8" target="_blank" rel="noopener">認知作戰不是要你親中？先讓你政治冷感、資訊疲乏才是關鍵！ ft.台灣民主實驗室理事長 沈伯洋 | 斐姨所思【阿姨想知道】 EP46</a><p class="text-sm text-slate-600">范琪斐的美國時間<span class="cited"></span></p></div></li>
+<li class="py-3 sm:flex sm:gap-5" data-vid="kCQe2N2l6MY"><time class="block shrink-0 text-sm text-slate-600 tabular-nums sm:w-24 sm:pt-0.5" datetime="2021-09-12">2021-09-12</time><div class="min-w-0"><a class="break-words underline decoration-slate-300 underline-offset-4 hover:decoration-teal-700" href="https://www.youtube.com/watch?v=kCQe2N2l6MY" target="_blank" rel="noopener">中國發動網路戰滲透各國｜台灣多少網友其實是網軍?｜台權會副會長 #沈伯洋#汪浩 #矢板明夫｜@華視三國演議｜20210912</a><p class="text-sm text-slate-600">華視三國演議<span class="cited"></span></p></div></li>
+<li class="py-3 sm:flex sm:gap-5" data-vid="BEF6ihUVbmQ"><time class="block shrink-0 text-sm text-slate-600 tabular-nums sm:w-24 sm:pt-0.5" datetime="2021-01-29">2021-01-29</time><div class="min-w-0"><a class="break-words underline decoration-slate-300 underline-offset-4 hover:decoration-teal-700" href="https://www.youtube.com/watch?v=BEF6ihUVbmQ" target="_blank" rel="noopener">【范琪斐X沈伯洋X陳柏偉】| 以女體為戰場的轉型正義 X 《戰時性暴力》|〈公視主題之夜SHOW〉</a><p class="text-sm text-slate-600">公視主題之夜SHOW<span class="cited"></span></p></div></li>
+<li class="py-3 sm:flex sm:gap-5" data-vid="6cI1S4Ug4ug"><time class="block shrink-0 text-sm text-slate-600 tabular-nums sm:w-24 sm:pt-0.5" datetime="2020-12-26">2020-12-26</time><div class="min-w-0"><a class="break-words underline decoration-slate-300 underline-offset-4 hover:decoration-teal-700" href="https://www.youtube.com/watch?v=6cI1S4Ug4ug" target="_blank" rel="noopener">【聽天下｜貝克街1981 EP.7】老人好騙？20代、低薪、自認不藍不綠者 最容易淪為資訊戰受害者</a><p class="text-sm text-slate-600">天下雜誌 video<span class="cited"></span></p></div></li>
+<li class="py-3 sm:flex sm:gap-5" data-vid="XCBjCtCNcSQ"><time class="block shrink-0 text-sm text-slate-600 tabular-nums sm:w-24 sm:pt-0.5" datetime="2020-06-30">2020-06-30</time><div class="min-w-0"><a class="break-words underline decoration-slate-300 underline-offset-4 hover:decoration-teal-700" href="https://www.youtube.com/watch?v=XCBjCtCNcSQ" target="_blank" rel="noopener">The KK Show - 34 小粉紅殺手 - 沈伯洋（助理）教授</a><p class="text-sm text-slate-600">Bailingguo News<span class="cited"></span></p></div></li>
+<li class="py-3 sm:flex sm:gap-5" data-vid="xF0Gu6vOdIM"><time class="block shrink-0 text-sm text-slate-600 tabular-nums sm:w-24 sm:pt-0.5" datetime="2019-12-30">2019-12-30</time><div class="min-w-0"><a class="break-words underline decoration-slate-300 underline-offset-4 hover:decoration-teal-700" href="https://www.youtube.com/watch?v=xF0Gu6vOdIM" target="_blank" rel="noopener">【 志祺七七 】立法院三讀通過《反滲透法》，所以媽祖將會成為法律認證的共諜了嗎？《政策翻譯蒟蒻》EP019 ft. Puma 沈伯洋</a><p class="text-sm text-slate-600">志祺七七<span class="cited"></span></p></div></li>
+<li class="py-3 sm:flex sm:gap-5" data-vid="tKnQp1mC2SU"><time class="block shrink-0 text-sm text-slate-600 tabular-nums sm:w-24 sm:pt-0.5" datetime="2015-10-24">2015-10-24</time><div class="min-w-0"><a class="break-words underline decoration-slate-300 underline-offset-4 hover:decoration-teal-700" href="https://www.youtube.com/watch?v=tKnQp1mC2SU" target="_blank" rel="noopener">撲馬刑法總則第一課：架構</a><p class="text-sm text-slate-600">沈伯洋Puma<span class="cited"></span></p></div></li>
+    </ul>
+  </details>
+</section>
+
+<section class="border-t border-slate-300 py-14">
+  <h2 class="text-2xl font-bold">使用邊界與免責聲明</h2>
+  <ul class="mt-6 list-disc space-y-4 pl-6">
+    <li>本專案為個人開源整理，<strong>非沈伯洋本人或官方團隊立場</strong>。</li>
+    <li>Prompt 內容都是 AI 改寫過的，不是逐字原話，請不要當成他說過的話引用。</li>
+    <li>Prompt 要求 AI 把「他公開談過的內容」和「模型推演」分開。語料中沒有紀錄時，AI 應該直接跳脫角色說明。</li>
+    <li>引用會附在文末，帶影片時間碼，可以自己點回去查。</li>
+    <li>這些是寫給 AI 的規則，AI 不一定每次都照做。重要的事請回去看原片。</li>
+    <li>來源多半在談國安、法政與市政。問生活或職場問題時，得到的多半是推演，不代表他談過這件事。也不能取代法律、醫療或心理專業意見。</li>
+    <li>語料截止 <span data-cut>2026-11-28</span>，之後的事不在裡面。</li>
+  </ul>
+</section>
+</main>
+
+<footer class="border-t border-slate-300">
+  <div class="mx-auto flex max-w-2xl flex-wrap justify-between gap-3 px-5 py-8 text-sm text-slate-600">
+    <a class="underline underline-offset-4" href="https://github.com/chuanyuj/think-with-puma">GitHub Repo</a>
+    <span>Think with PUMA <span data-ver>v1.3</span></span>
+  </div>
+</footer>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+
+async function load() {
+  const r = await fetch('./dist/THINK_WITH_PUMA.md', { cache: 'no-cache' });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.text();
+}
+
+// 先讀好全文：Safari 在點擊後才等 fetch 會失去寫入剪貼簿的權限。
+let prompt = null;
+async function getPrompt() {
+  if (prompt !== null) return prompt;
+  const text = await load();
+  if (prompt !== null) return prompt;
+  prompt = text;
+  $('#text').textContent = text;
+  const ver = text.match(/^# .*（(v[\d.]+)）/);
+  const cut = text.match(/語料截止日\*\*：`([\d-]+)`/);
+  if (ver) $$('[data-ver]').forEach(e => e.textContent = ver[1]);
+  if (cut) $$('[data-cut]').forEach(e => e.textContent = cut[1]);
+  let cited = 0;
+  $$('[data-vid]').forEach(e => {
+    if (text.includes('youtu.be/' + e.dataset.vid)) { cited++; e.querySelector('.cited').textContent = '｜這版已引用'; }
+  });
+  $('[data-cited]').textContent = cited;
+  return text;
+}
+
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch {}
+  // LINE、Facebook 等內建瀏覽器可能不給 Clipboard API。
+  const t = document.createElement('textarea');
+  t.value = text; t.readOnly = true; t.style.cssText = 'position:fixed;top:0;opacity:0';
+  document.body.append(t); t.select(); t.setSelectionRange(0, text.length);
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch {}
+  t.remove();
+  return ok;
+}
+
+$('#copy').addEventListener('click', async () => {
+  const s = $('#status');
+  let text;
+  try { text = await getPrompt(); }
+  catch { s.textContent = '讀取失敗，請確認網路後再按一次。'; return; }
+  if (await copy(text)) { s.textContent = '已複製，直接貼進 ChatGPT / Gemini / Claude 對話框即可'; return; }
+  $('#full').open = true;
+  getSelection().selectAllChildren($('#text'));
+  s.textContent = '這個瀏覽器不允許自動複製，已幫你選取下方全文，請手動複製。';
+});
+
+$$('.q').forEach(q => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.textContent = '複製這題';
+  b.setAttribute('aria-label', '複製這題：' + q.previousElementSibling.textContent);
+  b.className = 'mt-4 self-start rounded border border-teal-800 px-3 py-2 text-sm font-medium text-teal-800 hover:bg-teal-50';
+  b.onclick = async () => {
+    b.textContent = await copy(q.textContent) ? '已複製' : '請手動選取複製';
+    setTimeout(() => b.textContent = '複製這題', 2000);
+  };
+  q.after(b);
+});
+
+getPrompt().catch(() => { $('#text').textContent = '讀取失敗，請重新整理頁面。'; });
+</script>
+</body>
+</html>
