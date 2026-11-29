@@ -1,3 +1,12 @@
 .DS_Store
 *.tmp
 .obsidian/workspace.json
+*.srt
+*.vtt
+*.info.json
+__pycache__/
+
+# 版權安全邊界：raw/ 原始語料僅留本機蒸餾，只保留 .gitkeep 維持目錄骨架
+raw/**
+!raw/**/
+!raw/**/.gitkeep
